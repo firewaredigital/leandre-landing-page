@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Montserrat:wght@800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', sans-serif;
+
+  /* Palette extracted from the Figma SVGs */
+  --color-brand-purple: #7C3AED;        /* primary purple (titles, icons) */
+  --color-brand-purple-btn: #7D44EA;    /* highlighted program card */
+  --color-brand-purple-dark: #4C0E9E;   /* hero bg / gradient start */
+  --color-brand-purple-night: #2A1145;  /* timeline card titles */
+  --color-brand-purple-footer: #56116F; /* footer background */
+  --color-brand-magenta: #D946EF;       /* section labels / gradient end */
+  --color-brand-gray: #6B5B85;          /* body text */
+  --color-brand-lilac: #EDE3FA;         /* card borders */
+  --color-brand-bg: #FCFAFF;            /* page background */
+  --color-brand-bg-pink: #FBEFFD;       /* pink section background */
+  --color-brand-card-gray: #F5F6F7;     /* program cards */
+  --color-brand-green: #50FFA8;         /* logo underline start / footer tagline */
+  --color-brand-green-soft: #7CF0B2;    /* wa circle / footer headings */
+  --color-brand-green-dark: #2FAE72;    /* timeline green icons */
+  --color-brand-pink: #FF67FF;          /* logo underline end */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FCFAFF;
+    font-family: 'Poppins', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Figma SVG exports position glyphs without kerning — match it exactly */
+    font-kerning: none;
+    font-feature-settings: 'kern' 0;
+  }
+}
