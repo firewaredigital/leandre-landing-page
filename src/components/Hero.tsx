@@ -1,154 +1,43 @@
-import heroPhoto from '../assets/images/hero-photo.png';
+import heroCampanha from '../assets/primeira-sessao/HERO-sem-texto.png';
 import dlCircle from '../assets/icons/dl-circle.svg';
 
 /**
- * Hero section — purple background with the embrace photo, blurred purple
- * shape on the left (desktop) / layered purple-magenta gradients (mobile),
- * headline, paragraph and the two pill buttons. 1:1 with the Figma SVGs.
+ * Hero section — campaign artwork background (deputada on the right over the
+ * solid purple), headline, paragraph and the two pill buttons.
+ * The artwork is 1920×880 with a uniform #572E90 background, so the section
+ * fills the remaining area with the same color for a seamless blend.
  */
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#4C0E9E] h-[745px] lg:h-[958px]">
+    <section className="relative overflow-hidden bg-[#572E90] h-[745px] lg:h-[958px]">
       {/* ================= DESKTOP BACKGROUND (1920px stage, center-anchored) ================= */}
       <div className="hidden lg:block absolute top-0 left-1/2 -translate-x-1/2 w-[1920px] h-[958px]">
-        {/* photo (Figma pattern tile + its horizontal wrap) at 60% opacity */}
+        {/* campaign artwork (1920×880), anchored to the bottom of the hero;
+            the strip above it blends into the identical solid background */}
         <img
-          src={heroPhoto}
+          src={heroCampanha}
           alt=""
           aria-hidden
-          className="absolute left-[431px] top-[-943px] w-[2000px] h-[3001px] max-w-none opacity-60"
+          className="absolute bottom-0 left-[240px] w-[1920px] h-[880px] max-w-none"
         />
-        <img
-          src={heroPhoto}
-          alt=""
-          aria-hidden
-          className="absolute left-[-1569px] top-[-943px] w-[2000px] h-[3001px] max-w-none opacity-60"
-        />
-        {/* vertical darkening overlay (hard-light, 50%) */}
-        <div
-          className="absolute inset-0 opacity-50 mix-blend-hard-light"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(68,31,108,0) -35.6%, rgba(49,20,81,0.5) 35.1%, #1F0A36 82.8%)',
-          }}
-        />
-        {/* big blurred purple shape on the left (lighten) */}
-        <svg
-          className="absolute inset-0 w-[1920px] h-[958px] mix-blend-lighten"
-          viewBox="0 0 1920 958"
-          fill="none"
-          style={{ overflow: 'visible' }}
-          aria-hidden
-        >
-          <defs>
-            <linearGradient
-              id="heroBlurGrad"
-              x1="867"
-              y1="465.188"
-              x2="252.608"
-              y2="455.193"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#2A1145" stopOpacity="0.63" />
-              <stop offset="1" stopColor="#5010AF" />
-            </linearGradient>
-            <filter
-              id="heroBlurFilter"
-              x="-475"
-              y="-639"
-              width="1942"
-              height="2422"
-              filterUnits="userSpaceOnUse"
-              colorInterpolationFilters="sRGB"
-            >
-              <feGaussianBlur stdDeviation="150" />
-            </filter>
-          </defs>
-          <path
-            d="M252.633 -39H867V1105.49C867 1105.49 450.275 1279.88 252.633 1105.49C-34.5418 852.1 252.633 -39 252.633 -39Z"
-            fill="url(#heroBlurGrad)"
-            filter="url(#heroBlurFilter)"
-          />
-        </svg>
       </div>
 
       {/* ================= MOBILE BACKGROUND (532px design, fluid) ================= */}
       <div className="lg:hidden absolute inset-0">
-        {/* layered gradients exactly as the Figma mobile SVG */}
-        <svg
-          className="absolute inset-0 w-full h-full"
-          viewBox="0 0 532 745"
-          preserveAspectRatio="xMidYMid slice"
-          fill="none"
-          aria-hidden
-        >
-          <defs>
-            <linearGradient
-              id="mHeroG18"
-              x1="145.967"
-              y1="0"
-              x2="775.945"
-              y2="779.769"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#3C0C86" />
-              <stop offset="0.45" stopColor="#6B21D6" />
-              <stop offset="1" stopColor="#C536D8" />
-            </linearGradient>
-            <radialGradient
-              id="mHeroG19"
-              cx="0"
-              cy="0"
-              r="1"
-              gradientUnits="userSpaceOnUse"
-              gradientTransform="translate(414.433 821.565) rotate(-90) scale(920.177 920.177)"
-            >
-              <stop stopColor="#7C3AED" stopOpacity="0.5" />
-              <stop offset="0.55" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient
-              id="mHeroG20"
-              cx="0"
-              cy="0"
-              r="1"
-              gradientUnits="userSpaceOnUse"
-              gradientTransform="translate(538.763 173.979) rotate(-90) scale(958.348 958.348)"
-            >
-              <stop stopColor="#7C3AED" stopOpacity="0.65" />
-              <stop offset="0.5" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient
-              id="mHeroG21"
-              cx="0"
-              cy="0"
-              r="1"
-              gradientUnits="userSpaceOnUse"
-              gradientTransform="translate(151.959 231.971) rotate(-90) scale(910.971 910.971)"
-            >
-              <stop stopColor="#D946EF" stopOpacity="0.55" />
-              <stop offset="0.55" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <g transform="translate(-93.0791 -139.59)">
-            <rect width="690.722" height="966.548" fill="url(#mHeroG18)" />
-            <rect width="690.722" height="966.548" fill="url(#mHeroG19)" />
-            <rect width="690.722" height="966.548" fill="url(#mHeroG20)" />
-            <rect width="690.722" height="966.548" fill="url(#mHeroG21)" />
-          </g>
-        </svg>
-        {/* photo at 50% opacity */}
+        {/* campaign artwork cropped to keep the deputada on the right side */}
         <img
-          src={heroPhoto}
+          src={heroCampanha}
           alt=""
           aria-hidden
-          className="absolute left-[-17px] top-[-198px] w-[723px] h-[1085px] max-w-none opacity-50"
+          className="absolute bottom-0 h-[560px] w-auto max-w-none"
+          style={{ left: -286 }}
         />
-        {/* bottom-heavy dark overlay */}
+        {/* soft bottom-heavy dark overlay for text contrast */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to top, rgba(20,6,46,0.86) 0%, rgba(20,6,46,0.28) 54%, rgba(20,6,46,0.15) 100%)',
+              'linear-gradient(to top, rgba(20,6,46,0.55) 0%, rgba(20,6,46,0.15) 54%, rgba(20,6,46,0.05) 100%)',
           }}
         />
       </div>
@@ -174,7 +63,7 @@ export default function Hero() {
         </p>
         <div className="mt-[49px] ml-[17px] flex items-center">
           <a
-            href="https://app-seven-amber-93.vercel.app/login"
+            href="https://dual-link-ios-android.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="relative flex items-center w-[312px] h-[53px] rounded-full pl-[18px]"
@@ -229,7 +118,7 @@ export default function Hero() {
         </p>
         <div className="mt-[39px] flex items-center">
           <a
-            href="https://app-seven-amber-93.vercel.app/login"
+            href="https://dual-link-ios-android.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="relative flex items-center grow max-w-[312px] h-[45px] rounded-full pl-[18px]"
