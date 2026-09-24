@@ -39,17 +39,17 @@ export default function TermsOfUse() {
           <li>Aplicativo: “Deputada Leandre Dal Ponte”, na App Store e no Google Play</li>
         </LegalList>
         <p>
-          Este site e esses canais <strong>nunca</strong> pedem senhas, dados bancários, códigos de verificação,
-          pagamentos ou transferências. Desconfie de páginas, perfis ou mensagens que usem o nome de Leandre Dal Ponte
-          para fazer esse tipo de pedido e, se encontrar algum, avise pelo e-mail{' '}
+          Nem este site nem esses canais pedem <strong>senhas ou códigos de verificação</strong>, e este site não
+          solicita dados bancários ou de cartão. Desconfie de páginas, perfis ou mensagens que usem o nome de Leandre
+          Dal Ponte para pedir esse tipo de informação e, se encontrar algum, avise pelo e-mail{' '}
           <LegalLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</LegalLink>.
         </p>
       </LegalSection>
 
       <LegalSection title="Conteúdo e propriedade intelectual">
         <p>
-          Textos, fotografias, marcas e demais conteúdos exibidos no site são protegidos pela legislação de direitos
-          autorais. Compartilhar links para as páginas é livre; a reprodução ou alteração do conteúdo depende de
+          Textos, fotografias, marcas e demais conteúdos exibidos no site são protegidos pela legislação de propriedade
+          intelectual. Compartilhar links para as páginas é livre; a reprodução ou alteração do conteúdo depende de
           autorização.
         </p>
       </LegalSection>

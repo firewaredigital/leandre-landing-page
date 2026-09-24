@@ -12,6 +12,14 @@ export default function PrivacyPolicy() {
         </p>
       </LegalSection>
 
+      <LegalSection title="Responsável">
+        <p>
+          O responsável pelo site e pelas decisões sobre o tratamento de dados descrito nesta política (controlador,
+          nos termos da LGPD) é Leandre Dal Ponte. Contato:{' '}
+          <LegalLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</LegalLink>.
+        </p>
+      </LegalSection>
+
       <LegalSection title="Dados que este site coleta">
         <LegalList>
           <li>Nenhum dado pessoal é solicitado: não há formulários, cadastro, login nem pagamentos.</li>
@@ -28,10 +36,11 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="Registros técnicos de acesso">
         <p>
-          Como em qualquer site, a infraestrutura de hospedagem (Vercel Inc.) processa automaticamente dados técnicos
-          necessários para entregar as páginas e protegê-las contra abusos — por exemplo, endereço IP, data e hora do
-          acesso, página solicitada e tipo de navegador. Esse tratamento é feito pelo provedor, conforme a política de
-          privacidade dele, com a finalidade de operar e proteger o site.
+          Como em qualquer site, para entregar as páginas e protegê-las contra abusos, a infraestrutura de hospedagem
+          processa automaticamente dados técnicos de acesso — por exemplo, endereço IP, data e hora do acesso, página
+          solicitada e tipo de navegador. A hospedagem é prestada pela Vercel Inc., que atua como operadora desses
+          dados em nome do responsável pelo site, em servidores que podem estar localizados fora do Brasil (inclusive
+          nos Estados Unidos). Esses dados são usados apenas para operar e proteger o site.
         </p>
       </LegalSection>
 
@@ -56,13 +65,14 @@ export default function PrivacyPolicy() {
       <LegalSection title="Segurança">
         <p>
           O site é servido exclusivamente por conexão criptografada (HTTPS) e usa cabeçalhos de segurança que impedem
-          a execução de conteúdo não autorizado e a exibição do site dentro de páginas de terceiros. Este site nunca
-          pede senhas, dados bancários, códigos de verificação ou pagamentos.
+          a execução de conteúdo não autorizado e a exibição do site dentro de páginas de terceiros. Este site não
+          pede senhas, códigos de verificação nem dados bancários ou de cartão.
         </p>
         <p>
           Encontrou uma falha de segurança? Escreva para{' '}
-          <LegalLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</LegalLink> — as instruções para pesquisadores
-          estão em <LegalLink href="/.well-known/security.txt">/.well-known/security.txt</LegalLink>.
+          <LegalLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</LegalLink> — esse contato também está publicado
+          em <LegalLink href="/.well-known/security.txt">/.well-known/security.txt</LegalLink>, no formato padrão
+          usado por pesquisadores de segurança.
         </p>
       </LegalSection>
 

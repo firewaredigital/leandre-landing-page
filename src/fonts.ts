@@ -1,8 +1,8 @@
 /**
- * Self-hosted brand fonts. These are the same font files (and the same
- * unicode-range subsets) that Google Fonts serves, bundled with the site so
- * pages make no third-party requests and the Content-Security-Policy can stay
- * at `font-src 'self'` / `style-src 'self'`.
+ * Self-hosted brand fonts: Fontsource builds of the same Google Fonts families,
+ * weights and unicode-range subsets the site used before, bundled with the site
+ * so pages make no third-party requests and the Content-Security-Policy can
+ * stay at `font-src 'self'` / `style-src 'self'`.
  */
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/500.css';
