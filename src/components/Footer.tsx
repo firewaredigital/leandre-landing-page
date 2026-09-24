@@ -2,20 +2,29 @@ import Logo from './Logo';
 import socialInstagram from '../assets/icons/social-instagram.svg';
 import socialFacebook from '../assets/icons/social-facebook.svg';
 import socialYoutube from '../assets/icons/social-youtube.svg';
+import {
+  CONTACT_EMAIL,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  PRIVACY_POLICY_PATH,
+  TERMS_OF_USE_PATH,
+  WHATSAPP_URL,
+  YOUTUBE_URL,
+} from '../links';
 
 const NAV_LINKS = [
   { label: 'Biografia', href: '#biografia' },
   { label: 'Projetos e Conquistas', href: '#projetos', labelMobile: 'Projetos e conquistas' },
-  { label: 'Grupo do WhatsApp', href: 'https://wa.me/5541999031394' },
+  { label: 'Grupo do WhatsApp', href: WHATSAPP_URL },
 ];
-const CONTACT_ITEMS = ['(41) 99903-1394', 'dep.leandre@camara.leg.br', 'www.leandre.com.br'];
+const CONTACT_ITEMS = ['(41) 99903-1394', CONTACT_EMAIL, 'www.leandre.com.br'];
 const SOCIAL_ITEMS = ['@leandredalponte', 'Facebook oficial', 'YouTube oficial'];
 
 function SocialCircles({ iconSize = 17 }: { iconSize?: number }) {
   const items = [
-    { icon: socialInstagram, href: 'https://instagram.com/leandredalponte', label: 'Instagram', w: iconSize, h: iconSize },
-    { icon: socialFacebook, href: 'https://facebook.com/leandredalponte', label: 'Facebook', w: iconSize * 0.53, h: iconSize * 0.88 },
-    { icon: socialYoutube, href: 'https://youtube.com/leandredalponte', label: 'YouTube', w: iconSize, h: iconSize * 0.72 },
+    { icon: socialInstagram, href: INSTAGRAM_URL, label: 'Instagram', w: iconSize, h: iconSize },
+    { icon: socialFacebook, href: FACEBOOK_URL, label: 'Facebook', w: iconSize * 0.53, h: iconSize * 0.88 },
+    { icon: socialYoutube, href: YOUTUBE_URL, label: 'YouTube', w: iconSize, h: iconSize * 0.72 },
   ];
   return (
     <div className="flex gap-[10px]">
@@ -117,8 +126,8 @@ export default function Footer() {
           © 2026 Leandre Dal Ponte. Todos os direitos reservados.
         </p>
         <div className="absolute right-0 top-[356px] flex gap-[22px] text-white/50 text-[13px] leading-[0.7]">
-          <a href="#" className="hover:text-[#7CF0B2] transition-colors">Política de Privacidade</a>
-          <a href="#" className="hover:text-[#7CF0B2] transition-colors">Termos de Uso</a>
+          <a href={PRIVACY_POLICY_PATH} className="hover:text-[#7CF0B2] transition-colors">Política de Privacidade</a>
+          <a href={TERMS_OF_USE_PATH} className="hover:text-[#7CF0B2] transition-colors">Termos de Uso</a>
         </div>
       </div>
 
@@ -172,8 +181,8 @@ export default function Footer() {
           © 2026 Leandre Dal Ponte. Todos os direitos reservados.
         </p>
         <div className="mt-[19px] flex gap-[20px] text-white/50 text-[13px] leading-[0.7]">
-          <a href="#">Política de Privacidade</a>
-          <a href="#">Termos de Uso</a>
+          <a href={PRIVACY_POLICY_PATH}>Política de Privacidade</a>
+          <a href={TERMS_OF_USE_PATH}>Termos de Uso</a>
         </div>
       </div>
     </footer>

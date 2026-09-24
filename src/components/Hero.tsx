@@ -1,5 +1,6 @@
 import heroCampanha from '../assets/primeira-sessao/HERO-sem-texto.png';
 import dlCircle from '../assets/icons/dl-circle.svg';
+import { APP_DOWNLOAD_URL } from '../links';
 
 /**
  * Hero section — campaign artwork background (deputada on the right over the
@@ -63,7 +64,7 @@ export default function Hero() {
         </p>
         <div className="mt-[49px] ml-[17px] flex items-center">
           <a
-            href="https://dual-link-ios-android.vercel.app/"
+            href={APP_DOWNLOAD_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="relative flex items-center w-[312px] h-[53px] rounded-full pl-[18px]"
@@ -118,7 +119,7 @@ export default function Hero() {
         </p>
         <div className="mt-[39px] flex items-center">
           <a
-            href="https://dual-link-ios-android.vercel.app/"
+            href={APP_DOWNLOAD_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="relative flex items-center grow max-w-[312px] h-[45px] rounded-full pl-[18px]"

@@ -20,7 +20,7 @@ export default function Logo({
   subSize = 10,
 }: LogoProps) {
   return (
-    <a href="#" className="block select-none" style={{ width: underlineWidth }}>
+    <a href="/" className="block select-none" style={{ width: underlineWidth }}>
       <span
         className="block font-extrabold text-white leading-[0.7] whitespace-nowrap"
         style={{ fontSize: size, letterSpacing: '0.165em' }}

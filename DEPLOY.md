@@ -1,41 +1,100 @@
-# Deploy da landing page na Hostinger (FTP)
+# Deployment, domain and security
 
-## Arquivo pronto: `leandre-landing-page.zip`
+## Production architecture
 
-O arquivo de deploy está na raiz do projeto: **`leandre-landing-page.zip`** (18,6 MB). Se te pediram "o arquivo" para subir, é esse que você envia.
+| Piece | Where |
+| --- | --- |
+| Hosting | Vercel project `leandre-landing-page` (Git integration: every push to `main` deploys to production; other branches get preview deployments) |
+| Official address | **https://leandre.com.br** — custom domain attached to the Vercel project. `*.vercel.app` is only the platform URL and must never be the address people are sent to |
+| DNS | Hostinger (`ns1/ns2.dns-parking.com`). E-mail is hosted by Skymail and must keep working |
+| Security headers, redirects, clean URLs | [`vercel.json`](vercel.json) |
+| Build | `npm run build` → `dist/` (multi-page: `/`, `/politica-de-privacidade`, `/termos-de-uso`, `404.html`) |
 
-## O que ele contém (e por quê)
-
-O que vai para o servidor **não é o projeto React** (nada de `src/`, `node_modules/` etc.) — é só o **build de produção**: o `index.html`, o JS/CSS compilados e as imagens. Antes de zipar, foi feito um ajuste importante: o Vite foi configurado com `base: './'` (caminhos relativos), o que garante que o site funciona tanto na raiz do domínio quanto dentro de qualquer subpasta do servidor — isso evita o problema mais comum de deploy na Hostinger (página branca porque os assets não carregam). O build foi refeito e testado: renderizando perfeitamente.
-
-## Como subir na Hostinger — 2 caminhos
-
-### Opção 1 — Gerenciador de Arquivos do hPanel (mais fácil, recomendado)
-
-1. Entre no hPanel da Hostinger → **Arquivos → Gerenciador de Arquivos**.
-2. Abra a pasta **`public_html`** (se o site for num subdomínio, abra a pasta correspondente a ele).
-3. Faça **upload do `leandre-landing-page.zip`**.
-4. Clique com o botão direito no zip → **Extrair** (extraia ali mesmo, em `public_html`).
-5. Apague o `.zip` depois de extrair. Pronto — o site já estará no ar no domínio.
-
-### Opção 2 — FTP com FileZilla
-
-1. No hPanel → **Arquivos → Contas FTP** você encontra: **host** (algo como `ftp.seudominio.com.br` ou um IP), **usuário**, **senha** (pode redefinir ali) e **porta 21**.
-2. Conecte no FileZilla com esses dados.
-3. No painel direito, entre em **`public_html`**.
-4. No painel esquerdo, abra a pasta `dist/` do projeto e arraste **o conteúdo dela** (o `index.html`, `favicon.svg`, `icons.svg` e a pasta `assets/`) para dentro de `public_html`.
-
-> **O ponto crítico nos dois casos:** o `index.html` precisa ficar **diretamente em `public_html/index.html`** — não em `public_html/dist/index.html`. O zip gerado já extrai do jeito certo (os arquivos estão na raiz do zip, sem pasta aninhada).
-
-Se preferir, o upload também pode ser feito por linha de comando — bastaria fornecer host, usuário e senha do FTP. Nesse caso, por segurança, recomenda-se redefinir a senha no hPanel depois do envio.
-
-## Uma observação sobre o peso
-
-O site está com ~18,6 MB, quase tudo por causa de 3 imagens extraídas do design em resolução original (o banner desktop tem 7,8 MB em PNG e a foto do hero 5,6 MB). Funciona normalmente, mas em conexão de celular o carregamento vai ser lento. Um próximo passo possível é converter essas fotos para WebP/JPEG otimizado — dá para cair para ~2 MB sem diferença visual perceptível. Basta pedir que a conversão é feita e um novo zip é gerado.
-
-## Regenerar o zip após mudanças no código
+Local tooling requires **Node.js ≥ 22.12** (Vite 8 and oxlint refuse older versions and npm then silently skips their native bindings):
 
 ```bash
-npm run build
-cd dist && zip -r ../leandre-landing-page.zip . && cd ..
+npm ci          # install exactly what package-lock.json pins
+npm run dev     # local dev server
+npm run lint    # oxlint
+npm run build   # type-check + production build
 ```
+
+> The old manual FTP upload (zip extracted into Hostinger's `public_html`) is **retired**. A copy uploaded that way is served without any of the headers below and goes stale on the next change. Deploy only through Git → Vercel.
+
+## Security baseline (`vercel.json`)
+
+| Header | Value | Why |
+| --- | --- | --- |
+| `Content-Security-Policy` | `default-src 'self'`, no inline scripts/styles, `img-src 'self' data:`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`, `frame-ancestors 'none'`, `upgrade-insecure-requests` | Only code shipped with the site can run; nothing can be injected or framed |
+| `Strict-Transport-Security` | `max-age=63072000` | HTTPS only, for two years. **No `includeSubDomains`/`preload`**: some `leandre.com.br` subdomains (e-mail services) are run by third parties without certificates for those names, and HSTS on them would lock users out |
+| `X-Frame-Options` | `DENY` | Clickjacking protection for older browsers |
+| `X-Content-Type-Options` | `nosniff` | No MIME sniffing |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` | Does not leak full URLs to other sites |
+| `Permissions-Policy` | every powerful feature disabled | Camera, microphone, geolocation, payment, etc. are never needed |
+| `Cross-Origin-Opener-Policy` / `-Embedder-Policy` / `-Resource-Policy` | `same-origin` / `require-corp` / `same-origin` | Cross-origin isolation; other sites cannot embed our files |
+| `Origin-Agent-Cluster`, `X-Permitted-Cross-Domain-Policies`, `X-DNS-Prefetch-Control`, `X-XSS-Protection` | `?1`, `none`, `off`, `0` | Hardening / disables the legacy XSS auditor |
+| `Access-Control-Allow-Origin` | `https://leandre.com.br` | Replaces Vercel's default `*` |
+
+Rules that keep the policy strict:
+
+- **No third-party requests.** Fonts are self-hosted (`src/fonts.ts`); every external destination is a plain link listed in `src/links.ts`. Adding analytics, embeds or a CDN requires updating the CSP (and COEP/CORP) first.
+- **No inline `<script>`/`<style>`** in the HTML files. React `style={{…}}` props are fine (they go through the CSSOM). `<script type="application/ld+json">` is a data block and is not affected by the CSP.
+- Preview deployments block the Vercel Toolbar (`vercel.live`) because of the CSP — expected.
+
+Other public files: `/.well-known/security.txt` (RFC 9116 contact; renew `Expires` before 2027-09-23), `/robots.txt`, `/sitemap.xml`, `/og-image.jpg` (link previews). URLs of the previous PHP site (`/index.php`, `/noticias`, `/contato`, …) redirect permanently to the new pages.
+
+## Domain cutover (one-time)
+
+Goal: `leandre.com.br` is served **directly** by Vercel. No redirect to `*.vercel.app`, and nothing left running on the old hosting.
+
+1. **Vercel** → project → *Settings → Domains*: add `leandre.com.br` and `www.leandre.com.br`, and set `www` to redirect (308) to `leandre.com.br`. Write down the exact A value and CNAME target the domain cards show (the A value is usually `76.76.21.21`; the CNAME looks like `xxxxxxxx.vercel-dns-0xx.com`).
+2. **Hostinger hPanel** → *Domains → leandre.com.br → DNS / Nameservers*:
+   - Delete the `A @` record (Hostinger IP), **both `AAAA @` records** (they would keep IPv6 visitors on the old server) and the `CNAME www` pointing to `…cdn.hstgr.net`.
+   - Add `A @` → the value from Vercel, and `CNAME www` → the target from Vercel.
+   - Add `CAA @ 0 issue "letsencrypt.org"` and `CAA @ 0 issue "pki.goog"`.
+   - Add `TXT _dmarc` → `v=DMARC1; p=none; rua=mailto:<mailbox that will read reports>`. Once the reports show only legitimate senders, tighten it to `p=quarantine` and then `p=reject`.
+   - **Do not touch** the MX, SPF (`v=spf1 include:spf.skymail.net.br -all`), verification TXT records, or the `mail`, `webmail`, `smtp`, `imap`, `pop`, `autodiscover` and `autoconfig` records (Skymail e-mail).
+3. Wait for Vercel to show **Valid Configuration** and issue the certificate for both names.
+4. **Retire the old hosting**: download a backup of `public_html`, then delete the old PHP site, the `deputada.leandre.com.br` copy and every redirect rule in hPanel. Remove the `ftp` record if FTP is no longer used. Change the hPanel/FTP passwords and enable two-factor authentication on Hostinger and Registro.br.
+5. **Only after step 3 works**, add this rule at the top of `redirects` in `vercel.json` so the platform URL also sends visitors to the official address (adding it earlier creates a redirect loop with the old Hostinger redirect):
+
+   ```json
+   {
+     "source": "/:path*",
+     "has": [{ "type": "host", "value": "leandre-landing-page.vercel.app" }],
+     "destination": "https://leandre.com.br/:path*",
+     "permanent": true
+   }
+   ```
+
+6. Optional: host the app download page at `app.leandre.com.br` (add the domain to that Vercel project plus a `CNAME app` record), then update `APP_DOWNLOAD_URL` in `src/links.ts`.
+7. Optional: DNSSEC. Hostinger's DNS or Registro.br's own DNS can sign the zone; Vercel DNS cannot.
+
+### Verify the cutover
+
+```bash
+dig +short A leandre.com.br          # Vercel IP only
+dig +short AAAA leandre.com.br       # empty
+dig +short CNAME www.leandre.com.br  # Vercel target
+dig +short TXT _dmarc.leandre.com.br # DMARC record
+dig +short CAA leandre.com.br        # letsencrypt.org + pki.goog
+dig +short MX leandre.com.br         # unchanged (Skymail)
+curl -sI https://leandre.com.br/            # 200, server: Vercel, all headers above
+curl -sI https://www.leandre.com.br/        # 308 → https://leandre.com.br/
+curl -sI https://leandre.com.br/index.php   # 308 → /
+```
+
+## Reputation check (after every incident or domain move)
+
+Check the domain on [VirusTotal](https://www.virustotal.com/gui/domain/leandre.com.br) and click **Reanalyze**. If any engine still lists it as phishing or malicious after the cutover, ask that vendor to review it, as the site owner, pointing out that the site is served directly on the domain over HTTPS, has no forms and collects no data:
+
+| Vendor | Review request |
+| --- | --- |
+| Bitdefender (also used by G DATA and others) | https://www.bitdefender.com/consumer/support/answer/29358/ |
+| ESET | https://phishing.eset.com/en-us/remove |
+| G DATA | https://submit.gdatasoftware.com/url |
+| Gridinsoft | https://portal.gridinsoft.com/false-positive |
+| alphaMountain.ai | https://www.alphamountain.ai/false-positive/ |
+| SafeToOpen | https://safetoopen.com/en/unblock/ |
+
+External scanners worth re-running after changes: [SiteSecurityScore](https://www.sitesecurityscore.com/sitescan/leandre.com.br), [UpGuard](https://www.upguard.com/instant-security-score/report?c=leandre.com.br), [SSLTrust](https://www.ssltrust.com.au/ssl-tools/website-security-check?domain=leandre.com.br&ssl=true).

@@ -1,0 +1,4 @@
+Contact: mailto:dep.leandre@camara.leg.br
+Expires: 2027-09-23T23:59:59.000Z
+Preferred-Languages: pt, en
+Canonical: https://leandre.com.br/.well-known/security.txt

@@ -1,4 +1,5 @@
 import Logo from './Logo';
+import { WHATSAPP_URL } from '../links';
 
 /**
  * Navbar overlaid on the hero, exactly as in the Figma SVGs.
@@ -18,7 +19,7 @@ export default function Navbar() {
             <a href="#biografia" className="mr-[32px] hover:opacity-80 transition-opacity">BIO</a>
             <a href="#projetos" className="mr-[35px] hover:opacity-80 transition-opacity">PAUTAS</a>
             <a
-              href="https://wa.me/5541999031394"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:opacity-80 transition-opacity"
@@ -37,7 +38,7 @@ export default function Navbar() {
         <div className="pt-[44px] flex gap-[8px] text-white font-medium text-[14px] leading-[0.7]">
           <a href="#biografia">BIO</a>
           <a href="#projetos">PAUTAS</a>
-          <a href="https://wa.me/5541999031394" target="_blank" rel="noopener noreferrer">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
             FAÇA PARTE!
           </a>
         </div>

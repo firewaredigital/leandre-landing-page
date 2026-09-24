@@ -1,5 +1,6 @@
 import whatsappCrowd from '../assets/images/whatsapp-crowd.jpg';
 import waLogo from '../assets/icons/wa-logo.svg';
+import { WHATSAPP_URL } from '../links';
 
 /**
  * "VEM COM A GENTE E FIQUE POR DENTRO!" gradient card with the crowd photo,
@@ -56,7 +57,7 @@ export default function WhatsAppBanner() {
               conquistas que estão transformando o Paraná.
             </p>
             <a
-              href="https://wa.me/5541999031394"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-[30px] flex items-center justify-center w-[374px] h-[54px] rounded-full bg-white font-bold text-[#7C3AED] text-[21px] shadow-[0_12px_24px_#7C3AED] hover:bg-[#F5F0FF] transition-colors"
@@ -136,7 +137,7 @@ export default function WhatsAppBanner() {
               conquistas que estão transformando o Paraná.
             </p>
             <a
-              href="https://wa.me/5541999031394"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-[61px] flex items-center justify-center w-[310px] h-[50px] rounded-full bg-white font-bold text-[#7C3AED] text-[15px] shadow-[0_12px_24px_#7C3AED]"
